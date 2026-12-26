@@ -1,0 +1,22 @@
+name: Docker Tests
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Dockerfile'
+      - 'docker-compose.yml'
+      - '.github/workflows/docker-tests.yml'
+      - 'src/test/java/docker/**'
+
+jobs:
+  docker-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t automation-course .
+
+      - name: Run tests in Docker
+        run: docker run --rm --shm-size=2g -e BASE_URL=https://the-internet.herokuapp.com automation-course
