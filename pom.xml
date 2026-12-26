@@ -21,6 +21,7 @@
         <aspectjweaver.version>1.9.22</aspectjweaver.version>
         <playwright.version>1.50.0</playwright.version>
         <jackson-databind.version>2.17.0</jackson-databind.version>
+        <postgresql.version>42.7.8</postgresql.version>
         <s3.version>2.31.5</s3.version>
         <surefire.version>3.0.0</surefire.version>
         <compiler.version>3.11.0</compiler.version>
@@ -94,6 +95,11 @@
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson-databind.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${postgresql.version}</version>
         </dependency>
     </dependencies>
 
